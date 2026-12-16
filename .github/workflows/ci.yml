@@ -53,6 +53,9 @@ jobs:
     runs-on: ${{ matrix.os.runner }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.8' 
       - id: metadata
         name: Get Version
         run: |
@@ -101,7 +104,7 @@ jobs:
           CIBW_CONFIG_SETTINGS: force_disable_graphics=1
         with:
           output-dir: dist
-          target: repo
+          package: repo
       - if: ${{ steps.metadata.outputs.version != '' }}
         name: Upload Wheels
         uses: actions/upload-artifact@v7
