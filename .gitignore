@@ -1,0 +1,6 @@
+venv
+pyvenv.cfg
+magic
+netgen
+repo
+.tcl-lsp
