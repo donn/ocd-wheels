@@ -88,7 +88,7 @@ jobs:
           if ! grep "MODULE_NAME" repo/wheel_build/backend/__init__.py ; then
             (cd repo && git apply ../patches/${{ matrix.target.name }}/module_name.patch)
           fi
-          perl -i -pe 's/PROJECT_NAME = .+/PROJECT_NAME = "${{ matrix.target.name}}"/' wheel_build/backend/__init__.py
+          perl -i -pe 's/PROJECT_NAME = .+/PROJECT_NAME = "${{ matrix.target.name}}"/' repo/wheel_build/backend/__init__.py
       - if: ${{ steps.metadata.outputs.version != '' }}
         name: Build wheels
         uses: pypa/cibuildwheel@v4.4.0
@@ -100,7 +100,7 @@ jobs:
           CIBW_ENVIRONMENT: ""
           CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11
           CIBW_TEST_COMMAND: ${{ matrix.target.test }}
-          CIBW_REPAIR_WHEEL_COMMAND: ""
+          CIBW_REPAIR_WHEEL_COMMAND_MACOS: ""
           CIBW_CONFIG_SETTINGS: force_disable_graphics=1
         with:
           output-dir: dist
