@@ -129,7 +129,7 @@ jobs:
       - name: Publish
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          repository-url: https://test.pypi.org/legacy/p
+          repository-url: https://test.pypi.org/legacy/
   upload_netgen_wheels:
     name: Upload Netgen Wheels
     runs-on: ubuntu-24.04
