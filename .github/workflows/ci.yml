@@ -109,13 +109,12 @@ jobs:
         name: Upload Wheels
         uses: actions/upload-artifact@v7
         with:
-          name: python-wheels-${{ matrix.os.runner }}-${{ matrix.os.arch }}
+          name: ${{ matrix.target.name }}-python-wheels-${{ matrix.os.runner }}-${{ matrix.os.arch }}
           path: ./dist/*
-  upload_wheels:
-    name: Upload Wheels
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && false # <- temporarily, just want to build
+  upload_magic_wheels:
+    name: Upload Magic Wheels
     runs-on: ubuntu-24.04
-    environment: pypi
+    environment: pypi-magic
     permissions:
       id-token: write
       contents: write
@@ -125,7 +124,28 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: dist
-          pattern: python-wheels-*
+          pattern: lln_magic_vlsi-python-wheels-*
           merge-multiple: true
       - name: Publish
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/p
+  upload_netgen_wheels:
+    name: Upload Netgen Wheels
+    runs-on: ubuntu-24.04
+    environment: pypi-netgen
+    permissions:
+      id-token: write
+      contents: write
+    needs: build_wheels
+    steps:
+      - name: Download all wheel artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: lln_netgen-python-wheels-*
+          merge-multiple: true
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
