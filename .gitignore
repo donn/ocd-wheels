@@ -4,3 +4,5 @@ magic
 netgen
 repo
 .tcl-lsp
+wheelhouse
+dist

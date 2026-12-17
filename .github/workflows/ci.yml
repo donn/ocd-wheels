@@ -88,6 +88,7 @@ jobs:
           if ! grep "MODULE_NAME" repo/wheel_build/backend/__init__.py ; then
             (cd repo && git apply ../patches/${{ matrix.target.name }}/module_name.patch)
           fi
+          perl -i -pe 's/long_description = readme.read\(\)/long_description = b"Automatically generated pre-built wheels for librelane. Original Readme follows.\\n\\n---\\n\\n" + readme.read()/' repo/wheel_build/backend/__init__.py
           perl -i -pe 's/PROJECT_NAME = .+/PROJECT_NAME = "${{ matrix.target.name}}"/' repo/wheel_build/backend/__init__.py
       - if: ${{ steps.metadata.outputs.version != '' }}
         name: Build wheels
@@ -114,7 +115,7 @@ jobs:
   upload_magic_wheels:
     name: Upload Magic Wheels
     runs-on: ubuntu-24.04
-    environment: pypi-magic
+    environment: pypi-magic-vlsi
     permissions:
       id-token: write
       contents: write
